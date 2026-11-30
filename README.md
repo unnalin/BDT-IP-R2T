@@ -1,6 +1,6 @@
 # R2T on TPC-H — Differentially Private Join Query Evaluation
 
-Course project: implement **R2T** (Dong et al., SIGMOD'22 — *Instance-optimal
+Course project: implement **R2T** (Dong et al. — *Instance-optimal
 Truncation for Differentially Private Query Evaluation with Foreign Keys*) for
 a TPC-H join-based SUM query, verify correctness, and evaluate accuracy and
 efficiency.
@@ -45,7 +45,7 @@ data/           cached SQLite dbs (tpch_sf1.db, slice dbs) -- built on demand
 results/        csv + png outputs of every experiment
 ```
 
-## Quick start (Python 3.8, numpy/scipy/pandas/matplotlib — already in Anaconda)
+## Quick start (Python 3.8)
 
 ```bash
 # 1. all tests (SF-1 db is built on demand by the pipeline; run any command
@@ -79,7 +79,7 @@ python -m src.eval_efficiency --sf 1 --do-solver --do-parallel \
 Fast iterations during development: add `--max-orderkey 5000` (a ~1.2k-order
 slice; FK-consistent).
 
-## Verification summary (all green)
+## Verification summary
 
 | Test | What it proves |
 |---|---|
