@@ -1,0 +1,5 @@
+variant,scale_div,worst_bin_ratio,max_log2_ratio,e_eps,limit,verdict
+correct mechanism (pair A: order removed),1.0,1.7256,0.7871,2.7183,3.3979,PASS
+correct mechanism (pair B: 3 lineitems removed),1.0,1.2467,0.3181,2.7183,3.3979,PASS
+control A: forgot factor k in noise scale,4.0,3.1306,1.6464,2.7183,3.3979,"PASS (but exceeds e^eps itself: composition bug, mild)"
+control B: noise scale / 10,10.0,10.6699,3.4155,2.7183,3.3979,FAIL

@@ -1,0 +1,9 @@
+implementation.md
+
+__pycache__/
+.pytest_cache/
+*.pyc
+
+data/
+TPC-H_V3.0.1/
+*.pdf

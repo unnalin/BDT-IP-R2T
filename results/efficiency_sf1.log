@@ -1,0 +1,31 @@
+== 1. stage breakdown ==
+  t_fetch_delta_s                 3.568 s
+  t_fetch_join_s                  4.883 s
+  t_exact_s                       1.047 s
+  t_lp_closed_s                   0.121 s
+  t_noise_100runs_s               0.001 s
+  t_lp_build_s                    0.212 s
+  n_join_results             6,001,215
+  n_orders                   1,500,000
+  Q_exact                    2404071.000 s
+== 2. solver-mode LPs: sequential (all 20) ==
+  sequential wall: 108.3 s
+  slowest LP: tau=2 (46.7 s)
+  solver == closed form for all taus: True
+== 2b. solver-mode with early stop ==
+  LPs solved 11/20 (skipped: ['2^19', '2^18', '2^17', '2^16', '2^15', '2^14', '2^12', '2^4', '2^1'])
+  wall: 42.4 s   speedup vs sequential: 2.56x
+  output identical to plain R2T: True
+== 2c. solver-mode parallel (8 workers) ==
+  parallel wall: 82.1 s   speedup vs sequential: 1.32x   (values identical: True)
+== 3. mode comparison (solver vs closed, current instance) ==
+  tau=     2: solver   50.974 s   closed  0.073017 s   speedup       698x   Q=1,115,285
+  tau=     8: solver    2.473 s   closed  0.034729 s   speedup        71x   Q=2,404,071
+  tau=    32: solver    2.092 s   closed  0.033685 s   speedup        62x   Q=2,404,071
+  tau=   128: solver    2.097 s   closed  0.029368 s   speedup        71x   Q=2,404,071
+== 4. scalability (closed-mode pipeline) ==
+  slice<=   5000: orders=   1,255   data    0.0 s   lp+noise  0.0350 s   total    0.1 s
+  slice<=  20000: orders=   5,000   data    0.1 s   lp+noise  0.0006 s   total    0.1 s
+  slice<=  80000: orders=  20,000   data    0.1 s   lp+noise  0.0012 s   total    0.1 s
+  slice<= 320000: orders=  80,000   data    6.3 s   lp+noise  0.0042 s   total    6.3 s
+done.
